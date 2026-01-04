@@ -1,0 +1,7 @@
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build]
+  publish = "/" # သင့် HTML ဖိုင်တွေရှိတဲ့ folder (ဥပမာ folder ထဲမှာဆိုရင် "/frontend")

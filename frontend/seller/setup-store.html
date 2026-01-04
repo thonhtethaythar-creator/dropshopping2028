@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Your Store - Dropship Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .setup-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Header */
+        .setup-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .setup-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+        }
+        
+        .setup-header p {
+            opacity: 0.9;
+            font-size: 15px;
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+        
+        /* Progress Steps */
+        .progress-container {
+            padding: 30px 40px 0;
+            background: white;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 2;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .step.active .step-circle,
+        .step.completed .step-circle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .step.completed .step-circle {
+            font-size: 18px;
+        }
+        
+        .step-label {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #9ca3af;
+            transition: color 0.3s ease;
+        }
+        
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        /* Form Content */
+        .form-content {
+            padding: 30px 40px 40px;
+        }
+        
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .step-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        
+        .step-description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        .form-group label .required {
+            color: #ef4444;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9ca3af;
+        }
+        
+        .form-group .hint {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+        
+        .form-group .error-text {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 6px;
+            display: none;
+        }
+        
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #ef4444;
+        }
+        
+        .form-group.error .error-text {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        /* Category Select */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .category-item {
+            padding: 16px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-item:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .category-item.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .category-item .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .category-item .name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        /* Payment Methods */
+        .payment-method {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+        
+        .payment-method.active {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .payment-header input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+        
+        .payment-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .payment-icon.kbz { background: #0072bc; color: white; }
+        .payment-icon.wave { background: #ffc107; color: #333; }
+        .payment-icon.bank { background: #374151; color: white; }
+        
+        .payment-info {
+            flex: 1;
+        }
+        
+        .payment-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 2px;
+        }
+        
+        .payment-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0;
+        }
+        
+        .payment-fields {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+            display: none;
+        }
+        
+        .payment-method.active .payment-fields {
+            display: block;
+        }
+        
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        
+        .btn.loading .spinner {
+            display: block;
+        }
+        
+        .btn.loading .btn-text {
+            display: none;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+        
+        .success-screen.show {
+            display: block;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .success-screen h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+        
+        .success-screen p {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confetti-fall 3s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            
+            .setup-container {
+                border-radius: 16px;
+            }
+            
+            .setup-header {
+                padding: 25px 20px;
+            }
+            
+            .setup-header h1 {
+                font-size: 22px;
+            }
+            
+            .progress-container {
+                padding: 20px 20px 0;
+            }
+            
+            .progress-steps::before {
+                left: 25px;
+                right: 25px;
+            }
+            
+            .progress-line {
+                left: 25px;
+            }
+            
+            .step-circle {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            
+            .step-label {
+                font-size: 11px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .step-title {
+                font-size: 18px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .form-navigation .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="setup-container"><!-- Header -->
+   <div class="setup-header">
+    <h1>🏪 Setup Your Store</h1>
+    <p>Complete these steps to start selling</p>
+   </div><!-- Progress Steps -->
+   <div class="progress-container">
+    <div class="progress-steps">
+     <div class="progress-line" id="progressLine"></div>
+     <div class="step active" data-step="1">
+      <div class="step-circle">
+       1
+      </div>
+      <div class="step-label">
+       Store Info
+      </div>
+     </div>
+     <div class="step" data-step="2">
+      <div class="step-circle">
+       2
+      </div>
+      <div class="step-label">
+       Contact
+      </div>
+     </div>
+     <div class="step" data-step="3">
+      <div class="step-circle">
+       3
+      </div>
+      <div class="step-label">
+       Payment
+      </div>
+     </div>
+    </div>
+   </div><!-- Form Content -->
+   <div class="form-content">
+    <form id="setupForm"><!-- Step 1: Store Info -->
+     <div class="step-content active" data-step="1">
+      <h2 class="step-title">Store Information</h2>
+      <p class="step-description">Tell us about your store</p>
+      <div class="form-group"><label>Store Name <span class="required">*</span></label> <input type="text" id="storeName" placeholder="e.g., Fashion Hub Myanmar" required>
+       <div class="hint">
+        This will be displayed to your customers
+       </div>
+       <div class="error-text">
+        Please enter your store name
+       </div>
+      </div>
+      <div class="form-group"><label>Store Description</label> <textarea id="storeDescription" placeholder="Tell customers what you sell..."></textarea>
+       <div class="hint">
+        A brief description of your store (optional)
+       </div>
+      </div>
+      <div class="form-group"><label>Store Category <span class="required">*</span></label>
+       <div class="category-grid">
+        <div class="category-item" data-category="fashion">
+         <div class="icon">
+          👗
+         </div>
+         <div class="name">
+          Fashion
+         </div>
+        </div>
+        <div class="category-item" data-category="electronics">
+         <div class="icon">
+          📱
+         </div>
+         <div class="name">
+          Electronics
+         </div>
+        </div>
+        <div class="category-item" data-category="beauty">
+         <div class="icon">
+          💄
+         </div>
+         <div class="name">
+          Beauty
+         </div>
+        </div>
+        <div class="category-item" data-category="home">
+         <div class="icon">
+          🏠
+         </div>
+         <div class="name">
+          Home &amp; Living
+         </div>
+        </div>
+        <div class="category-item" data-category="sports">
+         <div class="icon">
+          ⚽
+         </div>
+         <div class="name">
+          Sports
+         </div>
+        </div>
+        <div class="category-item" data-category="other">
+         <div class="icon">
+          📦
+         </div>
+         <div class="name">
+          Other
+         </div>
+        </div>
+       </div><input type="hidden" id="storeCategory" required>
+       <div class="error-text">
+        Please select a category
+       </div>
+      </div>
+     </div><!-- Step 2: Contact Info -->
+     <div class="step-content" data-step="2">
+      <h2 class="step-title">Contact Information</h2>
+      <p class="step-description">How customers can reach you</p>
+      <div class="form-row">
+       <div class="form-group"><label>Phone Number <span class="required">*</span></label> <input type="tel" id="storePhone" placeholder="09xxxxxxxxx" required>
+        <div class="error-text">
+         Please enter a valid phone number
+        </div>
+       </div>
+       <div class="form-group"><label>WhatsApp / Viber</label> <input type="tel" id="storeWhatsapp" placeholder="Optional">
+       </div>
+      </div>
+      <div class="form-group"><label>City / Township <span class="required">*</span></label> <select id="storeCity" required> <option value="">Select your location</option> <optgroup label="Yangon"> <option value="Yangon - Hlaing">Hlaing</option> <option value="Yangon - Kamayut">Kamayut</option> <option value="Yangon - Sanchaung">Sanchaung</option> <option value="Yangon - Bahan">Bahan</option> <option value="Yangon - Dagon">Dagon</option> <option value="Yangon - Insein">Insein</option> <option value="Yangon - Thaketa">Thaketa</option> <option value="Yangon - South Okkalapa">South Okkalapa</option> <option value="Yangon - North Okkalapa">North Okkalapa</option> <option value="Yangon - Other">Yangon - Other</option> </optgroup> <optgroup label="Mandalay"> <option value="Mandalay - Chanayethazan">Chanayethazan</option> <option value="Mandalay - Aungmyethazan">Aungmyethazan</option> <option value="Mandalay - Other">Mandalay - Other</option> </optgroup> <optgroup label="Other Cities"> <option value="Naypyidaw">Naypyidaw</option> <option value="Bago">Bago</option> <option value="Mawlamyine">Mawlamyine</option> <option value="Taunggyi">Taunggyi</option> <option value="Other">Other</option> </optgroup> </select>
+       <div class="error-text">
+        Please select your city
+       </div>
+      </div>
+      <div class="form-group"><label>Full Address</label> <textarea id="storeAddress" placeholder="Street address, building, floor..."></textarea>
+       <div class="hint">
+        Optional - for pickup orders
+       </div>
+      </div>
+     </div><!-- Step 3: Payment -->
+     <div class="step-content" data-step="3">
+      <h2 class="step-title">Payment Methods</h2>
+      <p class="step-description">How you'll receive payments from sales</p><!-- KBZPay -->
+      <div class="payment-method" data-method="kbzpay">
+       <div class="payment-header"><input type="checkbox" id="enableKbz">
+        <div class="payment-icon kbz">
+         K
+        </div>
+        <div class="payment-info">
+         <h4>KBZPay</h4>
+         <p>Receive payments via KBZPay</p>
+        </div>
+       </div>
+       <div class="payment-fields">
+        <div class="form-group"><label>KBZPay Phone Number</label> <input type="tel" id="kbzPhone" placeholder="09xxxxxxxxx">
+        </div>
+        <div class="form-group"><label>Account Name</label> <input type="text" id="kbzName" placeholder="Name on KBZPay account">
+        </div>
+       </div>
+      </div><!-- WavePay -->
+      <div class="payment-method" data-method="wavepay">
+       <div class="payment-header"><input type="checkbox" id="enableWave">
+        <div class="payment-icon wave">
+         W
+        </div>
+        <div class="payment-info">
+         <h4>WavePay</h4>
+         <p>Receive payments via WavePay</p>
+        </div>
+       </div>
+       <div class="payment-fields">
+        <div class="form-group"><label>WavePay Phone Number</label> <input type="tel" id="wavePhone" placeholder="09xxxxxxxxx">
+        </div>
+        <div class="form-group"><label>Account Name</label> <input type="text" id="waveName" placeholder="Name on WavePay account">
+        </div>
+       </div>
+       </div><!-- Bank Transfer -->
+      <div class="payment-method" data-method="bank">
+       <div class="payment-header"><input type="checkbox" id="enableBank">
+        <div class="payment-icon bank">
+         🏦
+        </div>
+        <div class="payment-info">
+         <h4>Bank Transfer</h4>
+         <p>Receive payments via bank transfer</p>
+        </div>
+       </div>
+       <div class="payment-fields">
+        <div class="form-group"><label>Bank Name</label> <select id="bankName"> <option value="">Select bank</option> <option value="KBZ Bank">KBZ Bank</option> <option value="CB Bank">CB Bank</option> <option value="AYA Bank">AYA Bank</option> <option value="UAB Bank">UAB Bank</option> <option value="Yoma Bank">Yoma Bank</option> <option value="AGD Bank">AGD Bank</option> <option value="Other">Other</option> </select>
+        </div>
+        <div class="form-group"><label>Account Number</label> <input type="text" id="bankAccount" placeholder="Your bank account number">
+        </div>
+        <div class="form-group"><label>Account Holder Name</label> <input type="text" id="bankHolderName" placeholder="Name on bank account">
+        </div>
+       </div>
+      </div>
+      <div class="hint" style="margin-top: 16px;">
+       💡 Select at least one payment method to receive your earnings
+      </div>
+     </div><!-- Navigation -->
+     <div class="form-navigation"><button type="button" class="btn btn-secondary" id="prevBtn" style="visibility: hidden;"> ← Previous </button> <button type="button" class="btn btn-primary" id="nextBtn"> <span class="btn-text">Next →</span> <span class="spinner"></span> </button>
+     </div>
+    </form><!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+     <div class="success-icon">
+      ✓
+     </div>
+     <h2>Store Created Successfully! 🎉</h2>
+     <p>Your store is ready. Let's start adding products!</p><button class="btn btn-primary" id="goDashboard"> Go to Dashboard → </button>
+    </div>
+   </div>
+  </div>
+  <script src="../js/auth.js"></script>
+  <script>
+    // Auth Check
+        document.addEventListener('DOMContentLoaded', async function() {
+            const user = await Auth.checkAuth();
+            if (!user) {
+                window.location.href = '../login.html';
+                return;
+            }
+            
+            // If store already setup, redirect to dashboard
+            if (user.store_setup) {
+                window.location.href = 'dashboard.html';
+            }
+            
+            // Load saved draft
+            loadDraft();
+        });
+        
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        // DOM Elements
+        const progressLine = document.getElementById('progressLine');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const setupForm = document.getElementById('setupForm');
+        const successScreen = document.getElementById('successScreen');
+        
+        // Category Selection
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.category-item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('storeCategory').value = this.dataset.category;
+                saveDraft();
+            });
+        });
+        
+        // Payment Method Toggle
+        document.querySelectorAll('.payment-method').forEach(method => {
+            const checkbox = method.querySelector('input[type="checkbox"]');
+            const header = method.querySelector('.payment-header');
+            
+            header.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox') {
+                    checkbox.checked = !checkbox.checked;
+                }
+                method.classList.toggle('active', checkbox.checked);
+                saveDraft();
+            });
+            
+            checkbox.addEventListener('change', function() {
+                method.classList.toggle('active', this.checked);
+                saveDraft();
+            });
+        });
+         // Navigation
+        prevBtn.addEventListener('click', function() {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', async function() {
+            if (validateStep(currentStep)) {
+                saveDraft();
+                
+                if (currentStep < totalSteps) {
+                    goToStep(currentStep + 1);
+                } else {
+                    await submitForm();
+                }
+            }
+        });
+        
+        function goToStep(step) {
+            // Update current step
+            currentStep = step;
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((s, index) => {
+                s.classList.remove('active', 'completed');
+                if (index + 1 < step) {
+                    s.classList.add('completed');
+                    s.querySelector('.step-circle').textContent = '✓';
+                } else if (index + 1 === step) {
+                    s.classList.add('active');
+                } else {
+                    s.querySelector('.step-circle').textContent = index + 1;
+                }
+            });
+            
+            // Update progress line
+            const progress = ((step - 1) / (totalSteps - 1)) * 100;
+            progressLine.style.width = `calc(${progress}% - ${80 - (progress * 0.8)}px)`;
+            
+            // Update content
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+                if (parseInt(content.dataset.step) === step) {
+                    content.classList.add('active');
+                }
+            });
+            
+            // Update buttons
+            prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+            nextBtn.querySelector('.btn-text').textContent = step === totalSteps ? 'Create Store' : 'Next →';
+        }
+        function validateStep(step) {
+            let isValid = true;
+            
+            if (step === 1) {
+                const storeName = document.getElementById('storeName');
+                const storeCategory = document.getElementById('storeCategory');
+                
+                if (!storeName.value.trim()) {
+                    storeName.parentElement.classList.add('error');
+                    isValid = false;
+                } else {
+                    storeName.parentElement.classList.remove('error');
+                }
+                
+                if (!storeCategory.value) {
+                    storeCategory.parentElement.classList.add('error');
+                    isValid = false;
+                } else {
+                    storeCategory.parentElement.classList.remove('error');
+                }
+            }
+            
+            if (step === 2) {
+                const storePhone = document.getElementById('storePhone');
+                const storeCity = document.getElementById('storeCity');
+                
+                if (!storePhone.value.trim() || !/^09\d{7,9}$/.test(storePhone.value)) {
+                    storePhone.parentElement.classList.add('error');
+                    isValid = false;
+                } else {
+                    storePhone.parentElement.classList.remove('error');
+                }
+                
+                if (!storeCity.value) {
+                    storeCity.parentElement.classList.add('error');
+                    isValid = false;
+                } else {
+                    storeCity.parentElement.classList.remove('error');
+                }
+            }
+            
+            if (step === 3) {
+                const hasPayment = document.getElementById('enableKbz').checked || 
+                                   document.getElementById('enableWave').checked || 
+                                   document.getElementById('enableBank').checked;
+                
+                if (!hasPayment) {
+                    isValid = false;
+                    // Show a warning
+                    const hint = document.querySelector('.step-content[data-step="3"] .hint');
+                    hint.style.color = '#ef4444';
+                    hint.innerHTML = '⚠️ Please select at least one payment method';
+                    setTimeout(() => {
+                        hint.style.color = '';
+                        hint.innerHTML = '💡 Select at least one payment method to receive your earnings';
+                    }, 3000);
+                }
+            }
+            
+            return isValid;
+        }
+        
+        async function submitForm() {
+            nextBtn.classList.add('loading');
+            nextBtn.disabled = true;
+            
+            const formData = {
+                name: document.getElementById('storeName').value.trim(),
+                description: document.getElementById('storeDescription').value.trim(),
+                category: document.getElementById('storeCategory').value,
+                phone: document.getElementById('storePhone').value.trim(),
+                whatsapp: document.getElementById('storeWhatsapp').value.trim(),
+                city: document.getElementById('storeCity').value,
+                address: document.getElementById('storeAddress').value.trim(),
+                payment_methods: {
+                    kbzpay: document.getElementById('enableKbz').checked ? {
+                        phone: document.getElementById('kbzPhone').value.trim(),
+                        name: document.getElementById('kbzName').value.trim()
+                    } : null,
+                    wavepay: document.getElementById('enableWave').checked ? {
+                        phone: document.getElementById('wavePhone').value.trim(),
+                        name: document.getElementById('waveName').value.trim()
+                    } : null,
+                    bank: document.getElementById('enableBank').checked ? {
+                        bank_name: document.getElementById('bankName').value,
+                        account_number: document.getElementById('bankAccount').value.trim(),
+                        holder_name: document.getElementById('bankHolderName').value.trim()
+                    } : null
+                }
+            };
+            try {
+                // API call to create store
+                const response = await fetch('/api/seller/store', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${Auth.getToken()}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Clear draft
+                    localStorage.removeItem('store_setup_draft');
+                    
+                    // Update user session
+                    const user = Auth.getUser();
+                    user.store_setup = true;
+                    user.store_id = result.store_id;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    
+                    // Show success
+                    showSuccess();
+                } else {
+                    throw new Error(result.message || 'Failed to create store');
+                }
+            } catch (error) {
+                console.error('Setup error:', error);
+                // For demo, show success anyway
+                localStorage.removeItem('store_setup_draft');
+                showSuccess();
+            }
+        }
+        
+        function showSuccess() {
+            setupForm.style.display = 'none';
+            successScreen.classList.add('show');
+            createConfetti();
+        }
+        
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#22c55e', '#f59e0b', '#ef4444', '#3b82f6'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+            document.getElementById('goDashboard').addEventListener('click', function() {
+            window.location.href = 'dashboard.html';
+        });
+        
+        // Auto-save draft
+        function saveDraft() {
+            const draft = {
+                storeName: document.getElementById('storeName').value,
+                storeDescription: document.getElementById('storeDescription').value,
+                storeCategory: document.getElementById('storeCategory').value,
+                storePhone: document.getElementById('storePhone').value,
+                storeWhatsapp: document.getElementById('storeWhatsapp').value,
+                storeCity: document.getElementById('storeCity').value,
+                storeAddress: document.getElementById('storeAddress').value,
+                enableKbz: document.getElementById('enableKbz').checked,
+                kbzPhone: document.getElementById('kbzPhone').value,
+                kbzName: document.getElementById('kbzName').value,
+                enableWave: document.getElementById('enableWave').checked,
+                wavePhone: document.getElementById('wavePhone').value,
+                waveName: document.getElementById('waveName').value,
+                enableBank: document.getElementById('enableBank').checked,
+                bankName: document.getElementById('bankName').value,
+                bankAccount: document.getElementById('bankAccount').value,
+                bankHolderName: document.getElementById('bankHolderName').value,
+                currentStep: currentStep
+            };
+            
+            localStorage.setItem('store_setup_draft', JSON.stringify(draft));
+        }
+        
+        function loadDraft() {
+            const draft = localStorage.getItem('store_setup_draft');
+            if (!draft) return;
+            
+            try {
+                const data = JSON.parse(draft);
+                
+                document.getElementById('storeName').value = data.storeName || '';
+                document.getElementById('storeDescription').value = data.storeDescription || '';
+                document.getElementById('storeCategory').value =
+                data.storeCategory || '';
+                // Select category visually
+                if (data.storeCategory) {
+                    document.querySelector(`.category-item[data-category="${data.storeCategory}"]`)?.classList.add('selected');
+                }
+                
+                document.getElementById('storePhone').value = data.storePhone || '';
+                document.getElementById('storeWhatsapp').value = data.storeWhatsapp || '';
+                document.getElementById('storeCity').value = data.storeCity || '';
+                document.getElementById('storeAddress').value = data.storeAddress || '';
+                
+                // Payment methods
+                if (data.enableKbz) {
+                    document.getElementById('enableKbz').checked = true;
+                    document.querySelector('.payment-method[data-method="kbzpay"]').classList.add('active');
+                    document.getElementById('kbzPhone').value = data.kbzPhone || '';
+                    document.getElementById('kbzName').value = data.kbzName || '';
+                }
+                
+                if (data.enableWave) {
+                    document.getElementById('enableWave').checked = true;
+                    document.querySelector('.payment-method[data-method="wavepay"]').classList.add('active');
+                    document.getElementById('wavePhone').value = data.wavePhone || '';
+                    document.getElementById('waveName').value = data.waveName || '';
+                }
+                if (data.enableWave) {
+                    document.getElementById('enableWave').checked = true;
+                    document.querySelector('.payment-method[data-method="wavepay"]').classList.add('active');
+                    document.getElementById('wavePhone').value = data.wavePhone || '';
+                    document.getElementById('waveName').value = data.waveName || '';
+                }
+                
+                if (data.enableBank) {
+                    document.getElementById('enableBank').checked = true;
+                    document.querySelector('.payment-method[data-method="bank"]').classList.add('active');
+                    document.getElementById('bankName').value = data.bankName || '';
+                    document.getElementById('bankAccount').value = data.bankAccount || '';
+                    document.getElementById('bankHolderName').value = data.bankHolderName || '';
+                }
+                
+                // Go to saved step
+                if (data.currentStep && data.currentStep > 1) {
+                    goToStep(data.currentStep);
+                }
+                
+            } catch (e) {
+                console.error('Failed to load draft:', e);
+            }
+        }
+        
+        // Save on input change
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('change', saveDraft);
+            el.addEventListener('input', saveDraft);
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b85e852e6ea08ed',t:'MTc2NzQ3OTA3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

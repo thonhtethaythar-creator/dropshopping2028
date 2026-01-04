@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sellers Management - Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #6366f1;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --sidebar-width: 260px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--dark);
+            color: white;
+            padding: 20px 0;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-logo {
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-badge {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-left-color: var(--primary);
+        }
+        
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+        
+        .top-header {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .page-content {
+            padding: 30px;
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .filter-tab {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        /* Sellers Grid */
+        .sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .seller-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .seller-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .seller-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .seller-avatar.pending { background: #fef3c7; }
+        .seller-avatar.approved { background: #dcfce7; }
+        .seller-avatar.suspended { background: #fee2e2; }
+        
+        .seller-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .seller-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .seller-email {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+        
+        .seller-status {
+            display: inline-flex;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .seller-status.pending { background: #fef3c7; color: #92400e; }
+        .seller-status.approved { background: #dcfce7; color: #166534; }
+        .seller-status.suspended { background: #fee2e2; color: #991b1b; }
+        
+        .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+        
+        .seller-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 16px;
+        }
+        
+        .empty-state-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: var(--gray);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 30px;
+        }
+        
+        .page-btn {
+            padding: 10px 16px;
+            border: none;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .toast-success { border-left: 4px solid var(--success); }
+        .toast-error { border-left: 4px solid var(--danger); }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .sellers-grid { grid-template-columns: 1fr; }
+        }
+    </style> <!-- Sidebar (same as dashboard) -->
+  <aside class="sidebar">
+   <div class="sidebar-header">
+    <div class="sidebar-logo"><span>📦</span> <span>DropShip</span>
+    </div>
+    <div class="admin-badge"><span>👑</span> Admin Panel
+    </div>
+   </div>
+   <nav style="padding: 20px 0;"><a href="dashboard.html" class="nav-item"> <span>📊</span> Dashboard </a> <a href="sellers.html" class="nav-item active"> <span>🏪</span> Sellers </a> <a href="orders.html" class="nav-item"> <span>📋</span> Orders </a> <a href="products.html" class="nav-item"> <span>📦</span> Products </a> <a href="#" class="nav-item" onclick="Auth.logout()"> <span>🚪</span> Logout </a>
+   </nav>
+  </aside>
+  <main class="main-content">
+   <header class="top-header">
+    <h1 class="header-title">Sellers Management</h1>
+   </header>
+   <div class="page-content"><!-- Filters -->
+    <div class="filters">
+     <div class="filter-tabs"><button class="filter-tab active" data-status="all">All</button> <button class="filter-tab" data-status="pending">Pending</button> <button class="filter-tab" data-status="approved">Approved</button> <button class="filter-tab" data-status="suspended">Suspended</button>
+     </div>
+     <div class="search-box"><span class="search-icon">🔍</span> <input type="text" class="search-input" placeholder="Search sellers..." id="searchInput">
+     </div>
+     </div><!-- Sellers Grid -->
+    <div class="sellers-grid" id="sellersGrid">
+     <div class="empty-state">
+      <div class="empty-state-icon">
+       ⏳
+      </div>
+      <h3>Loading sellers...</h3>
+     </div>
+    </div><!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+   </div>
+  </main>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/auth.js"></script>
+  <script>
+        const API_URL = 'http://localhost/dropship-platform/api';
+        let currentStatus = 'all';
+        let currentPage = 1;
+        let searchQuery = '';
+        
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US').format(amount) + ' Ks';
+        }
+        
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✓' : '✕'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+        
+        async function loadSellers() {
+            try {
+                const params = new URLSearchParams({
+                    status: currentStatus,
+                    page: currentPage
+                });
+                if (searchQuery) params.append('search', searchQuery);
+                
+                const response = await fetch(`${API_URL}/admin/all-sellers.php?${params}`, {
+                    headers: { 'Authorization': `Bearer ${Auth.getToken()}` }
+                });
+                const result = await response.json();
+                
+                if (!result.success) throw new Error(result.message);
+                
+                renderSellers(result.data);
+                renderPagination(result.pagination);
+                
+            } catch (error) {
+                console.error(error);
+                showToast('Failed to load sellers', 'error');
+            }
+        }
+        
+        function renderSellers(sellers) {
+            const grid = document.getElementById('sellersGrid');
+            if (!sellers || sellers.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🏪</div>
+                        <h3>No sellers found</h3>
+                        <p>No sellers match your current filters</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = sellers.map(seller => `
+                <div class="seller-card">
+                    <div class="seller-header">
+                        <div class="seller-avatar ${seller.status}">🏪</div>
+                        <div class="seller-info">
+                            <div class="seller-name">${seller.store_name}</div>
+                            <div class="seller-email">${seller.email}</div>
+                            <span class="seller-status ${seller.status}">${seller.status}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="seller-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">${seller.total_orders || 0}</div>
+                            <div class="stat-label">Orders</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${formatCurrency(seller.total_earned || 0)}</div>
+                            <div class="stat-label">Earned</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${seller.rating || '0.0'}</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <div class="seller-actions">
+                        ${seller.status === 'pending' ? `
+                            <button class="btn btn-success" onclick="approveSeller(${seller.id})">✓ Approve</button>
+                            <button class="btn btn-danger" onclick="rejectSeller(${seller.id})">✕ Reject</button>
+                        ` : seller.status === 'approved' ? `
+                            <button class="btn btn-secondary" onclick="viewSeller(${seller.id})">View Details</button>
+                            <button class="btn btn-danger" onclick="suspendSeller(${seller.id})">Suspend</button>
+                        ` : `
+                            <button class="btn btn-success" onclick="approveSeller(${seller.id})">Reactivate</button>
+                        `}
+                    </div>
+                </div>
+            `).join
+        }
+        function renderPagination(pagination) {
+            const container = document.getElementById('pagination');
+            if (!pagination || pagination.total_pages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            for (let i = 1; i <= pagination.total_pages; i++) {
+                html += `<button class="page-btn ${i === pagination.page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            container.innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            loadSellers();
+        }
+        
+        async function approveSeller(storeId) {
+            if (!confirm('Approve this seller?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/approve-seller.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${Auth.getToken()}`
+                    },
+                    body: JSON.stringify({ store_id: storeId })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showToast('Seller approved!');
+                    loadSellers();
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+        
+        async function rejectSeller(storeId) {
+            const reason = prompt('Rejection reason:');
+            if (reason === null) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/reject-seller.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${Auth.getToken()}`
+                    },
+                    body: JSON.stringify({ store_id: storeId, reason })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showToast('Seller rejected');
+                    loadSellers();
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+        
+        // Filter tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentStatus = tab.dataset.status;
+                currentPage = 1;
+                loadSellers();
+            });
+        });
+        
+        // Search
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                searchQuery = e.target.value;
+                currentPage = 1;
+                loadSellers();
+            }, 500);
+        });
+        
+        // Check URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('status')) {
+            currentStatus = urlParams.get('status');
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.status === currentStatus);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await Auth.checkAuth();
+            if (!user || user.role !== 'admin') {
+                window.location.href = '/login.html';
+                return;
+            }
+            loadSellers();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b865caaa0e34625',t:'MTc2NzQ4Mzg0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
