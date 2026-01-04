@@ -744,7 +744,7 @@
   <div class="toast-container" id="toastContainer"></div>
   <script src="../js/auth.js"></script>
   <script>
-    const API_URL = 'http://localhost/dropship-platform/api';
+    const API_URL = 'https://dropshopping.great-site.net/api';
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -854,7 +854,7 @@
       const user = await Auth.checkAuth();
       if (!user) return;
 
-      if (user.role !== 'seller') {
+      if (user.role !== 'admin') {
         window.location.href = '/';
         return;
       }
@@ -863,6 +863,14 @@
       document.getElementById('userName').textContent = user.name || 'Seller';
       document.getElementById('userAvatar').textContent = (user.name ||
         'S').charAt(0).toUpperCase();
+        // admin/dashboard.html ရဲ့ script ထဲမှာ သုံးရန်
+async function protectAdminPage() {
+    const user = await Auth.checkAuth();
+    if (user && user.role !== 'admin') {
+        alert('Admin access only!');
+        window.location.href = '/index.html';
+    }
+}
         </script>
  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b859484324f043d',t:'MTc2NzQ3NTY0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

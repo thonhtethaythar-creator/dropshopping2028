@@ -1,19 +1,20 @@
 <?php
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-header('Content-Type: application/json');
+header("Access-Control-Allow-Origin: https://dropshopping2028.netlify.app");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+header("Content-Type: application/json; charset=UTF-8");
 
+// Pre-flight request (OPTIONS) အတွက်
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
 class Database {
-    private $host = 'localhost';
-    private $db_name = 'dropship_db';
-    private $username = 'root';
-    private $password = '';
+    private $host = 'sql107.infinityfree.com';
+    private $db_name = 'if0_40820480_dropshop';
+    private $username = 'if0_40820480';
+    private $password = '270243ksh';
     private $conn;
 
     public function getConnection() {
@@ -42,7 +43,7 @@ class Database {
     }
 }
 // JWT Settings
-define('JWT_SECRET', 'your-super-secret-key-change-in-production');
+define('JWT_SECRET', 'mbczkhfspiyrw08642nvxljgdaouteq97531');
 
 function generateToken($payload) {
     $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);

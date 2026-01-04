@@ -1,5 +1,5 @@
 const Auth = {
-  API_URL: 'http://dropshopping.great-site.net/api',
+  API_URL: 'https://dropshopping.great-site.net/api',
 
   getToken() {
     return localStorage.getItem('auth_token');
@@ -25,13 +25,13 @@ const Auth = {
   logout() {
     localStorage.removeItem('auth_token');
     localStorage.removeItem('auth_user');
-    window.location.href = '/dropship-platform/frontend/login.html';
+    window.location.href = '/login.html';
   },
 
   async checkAuth() {
     const token = this.getToken();
     if (!token) {
-      window.location.href = '/dropship-platform/frontend/login.html';
+      window.location.href = '/login.html';
       return null;
     }
 
@@ -107,19 +107,19 @@ const Auth = {
 
   redirectByRole(user) {
     if (user.role === 'admin') {
-      window.location.href = '/dropship-platform/frontend/admin/dashboard.html';
+      window.location.href = '/admin/dashboard.html';
     } else if (user.role === 'seller') {
       if (!user.store_status) {
-        window.location.href = '/dropship-platform/frontend/seller/setup-store.html';
+        window.location.href = '/seller/setup-store.html';
       } else if (user.store_status === 'pending') {
-        window.location.href = '/dropship-platform/frontend/seller/pending-approval.html';
+        window.location.href = '/seller/pending-approval.html';
       } else if (user.store_status === 'approved') {
-        window.location.href = '/dropship-platform/frontend/seller/dashboard.html';
+        window.location.href = '/seller/dashboard.html';
       } else {
-        window.location.href = '/dropship-platform/frontend/seller/setup-store.html';
+        window.location.href = '/seller/setup-store.html';
       }
     } else {
-      window.location.href = '/dropship-platform/frontend/index.html';
+      window.location.href = '/index.html';
     }
   }
 };
